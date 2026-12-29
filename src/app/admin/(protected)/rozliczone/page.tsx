@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { UndoButton } from "./undo-button";
 
 interface SearchParams {
   employeeId?: string;
@@ -112,6 +113,7 @@ export default async function RozliczonePage({
                     <a href={`/admin/rozliczone/${s.id}/excel`} className="text-blue-600 underline">
                       Excel
                     </a>
+                    <UndoButton settlementId={s.id} />
                   </td>
                 </tr>
               ))}
